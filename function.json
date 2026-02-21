@@ -1,0 +1,105 @@
+{
+  "type": "vector.function",
+  "output_length": {
+    "$starlark": "len(input)"
+  },
+  "input_split": {
+    "$starlark": "[[item] for item in input]"
+  },
+  "input_merge": {
+    "$starlark": "[item for sublist in input for item in sublist]"
+  },
+  "input_schema": {
+    "type": "array",
+    "description": "A collection of cat photographs to be ranked by emotional resonance — the degree to which each captured moment stirs genuine feeling in the viewer.",
+    "minItems": 2,
+    "items": {
+      "type": "image",
+      "description": "A photograph of a cat capturing a moment to be evaluated for emotional weight across vulnerable intimacy, comic absurdity, and authentic character revelation."
+    }
+  },
+  "tasks": [
+    {
+      "type": "vector.completion",
+      "skip": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "Show me a photograph of a cat in a moment of pure, unguarded vulnerability — where the cat has completely let its defenses dissolve. I want to see trust made visible: a cat sleeping belly-up in an absurdly exposed position, surrendering to being held with eyes closed, or resting in a patch of sunlight with the deep calm of a creature that feels utterly safe. Show me the image that would make me feel most tender and protective — the one that slows me down and makes the world feel gentler."
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[img] for img in input]"
+      },
+      "output": {
+        "$starlark": "output[\"scores\"]"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "skip": null,
+      "messages": [
+        {
+          "role": "system",
+          "content": [
+            {
+              "type": "text",
+              "text": "You are a curator of cat photography who specializes in feline comedy — the art of catching cats in moments where their supreme self-seriousness is hilariously undermined by reality. You appreciate the comedy of contrast: the wider the gap between a cat's dignity and its circumstances, the better."
+            }
+          ]
+        },
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "I need a cat photo that will make me laugh out of sheer affection. Show me a cat maintaining an air of total poise in the most ridiculous circumstances — wedged into an impossibly small container, expressing operatic outrage at a trivial inconvenience, or hunting a dust mote with apex-predator intensity. I want the image where the contrast between dignity and absurdity is most unmistakable, and the laughter it produces is warmest."
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[img] for img in input]"
+      },
+      "output": {
+        "$starlark": "output[\"scores\"]"
+      }
+    },
+    {
+      "type": "vector.completion",
+      "skip": null,
+      "messages": [
+        {
+          "role": "user",
+          "content": [
+            {
+              "type": "text",
+              "text": "I want to meet a cat. Not cats in general — one specific cat whose personality I can read instantly from a single photograph. Show me an image where expression, posture, and behavior converge to reveal exactly who this individual animal is: imperious, mischievous, anxious, serene — whatever it may be. I want the photograph that feels like an introduction, where I would say \"I know exactly who that cat is\" the moment I see it."
+            }
+          ]
+        },
+        {
+          "role": "assistant",
+          "content": [
+            {
+              "type": "text",
+              "text": "Here — I think you'll recognize this one immediately:"
+            }
+          ]
+        }
+      ],
+      "responses": {
+        "$starlark": "[[img] for img in input]"
+      },
+      "output": {
+        "$starlark": "output[\"scores\"]"
+      }
+    }
+  ],
+  "description": "Ranks cat photographs by emotional resonance. Evaluates three qualities — vulnerable intimacy, comic absurdity, and authentic character revelation — to surface images that stir genuine feeling and sink those that are emotionally inert."
+}
